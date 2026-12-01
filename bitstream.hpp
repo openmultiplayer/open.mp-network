@@ -202,7 +202,9 @@ public:
     {
         uint8_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -211,7 +213,9 @@ public:
     {
         uint16_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -220,7 +224,9 @@ public:
     {
         uint32_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -229,7 +235,9 @@ public:
     {
         uint64_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -238,7 +246,9 @@ public:
     {
         int8_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -247,7 +257,9 @@ public:
     {
         int16_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -256,7 +268,9 @@ public:
     {
         int32_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -265,7 +279,9 @@ public:
     {
         int64_t tmp;
         const bool res = Read(tmp);
-        data = tmp;
+        if (res) {
+            data = tmp;
+        }
         return res;
     }
 
@@ -277,8 +293,12 @@ public:
 
     [[nodiscard]] inline bool readFLOAT(float& data)
     {
-        const bool res = Read(data);
-        return res && std::isfinite(data);
+        float tmp;
+        if (!Read(tmp) || !std::isfinite(tmp)) {
+            return false;
+        }
+        data = tmp;
+        return true;
     }
 
     [[nodiscard]] inline bool readVEC2(Vector2& data)

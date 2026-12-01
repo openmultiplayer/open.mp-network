@@ -336,7 +336,7 @@ bool StringCompressor::DecodeString(char* output, int maxCharsToWrite, NetworkBi
     output[0] = 0;
 
     if (stringBitLength == 0) {
-        short shortBitLength;
+        unsigned short shortBitLength;
 
         if (input->ReadCompressed(shortBitLength) == false)
             return false;
